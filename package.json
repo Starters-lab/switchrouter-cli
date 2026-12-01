@@ -1,0 +1,52 @@
+{
+  "name": "switchrouter",
+  "version": "0.1.4",
+  "description": "Official SwitchRouter CLI — Connect Claude Code, OpenCode, Codex CLI, and developer projects to SwitchRouter in one command.",
+  "keywords": [
+    "switchrouter",
+    "ai-router",
+    "claude-code",
+    "opencode",
+    "codex",
+    "llm",
+    "nigeria",
+    "naira"
+  ],
+  "homepage": "https://switchrouter.dev/docs/connect",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Starters-lab/switchrouter-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Starters-lab/switchrouter-cli/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "switchrouter": "dist/index.js",
+    "sr": "dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/index.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "jest --runInBand --watchman=false"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.15.21",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.4.0",
+    "typescript": "~5.8.3"
+  }
+}
