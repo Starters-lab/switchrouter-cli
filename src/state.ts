@@ -10,6 +10,7 @@ export interface HarnessOriginalSnapshot {
     ANTHROPIC_AUTH_TOKEN: string | null;
     ANTHROPIC_MODEL: string | null;
     ANTHROPIC_SMALL_FAST_MODEL: string | null;
+    CLAUDE_AUTOCOMPACT_PCT_OVERRIDE?: string | null;
   };
   codexTopLevel?: {
     model: string | null;

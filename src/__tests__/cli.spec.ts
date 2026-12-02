@@ -255,6 +255,7 @@ describe("SwitchRouter CLI (packages/cli)", () => {
       ANTHROPIC_AUTH_TOKEN: "sk_sr_test_claude_key",
       ANTHROPIC_MODEL: "switchrouter/auto",
       ANTHROPIC_SMALL_FAST_MODEL: "switchrouter/fast",
+      CLAUDE_AUTOCOMPACT_PCT_OVERRIDE: "65",
     });
 
     const gitignore = fs.readFileSync(

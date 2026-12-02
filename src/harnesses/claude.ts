@@ -55,6 +55,9 @@ export function configureClaudeCode(
       ANTHROPIC_SMALL_FAST_MODEL: strOrNull(
         existingEnv.ANTHROPIC_SMALL_FAST_MODEL,
       ),
+      CLAUDE_AUTOCOMPACT_PCT_OVERRIDE: strOrNull(
+        existingEnv.CLAUDE_AUTOCOMPACT_PCT_OVERRIDE,
+      ),
     },
   };
 
@@ -67,6 +70,10 @@ export function configureClaudeCode(
     ANTHROPIC_AUTH_TOKEN: options.apiKey,
     ANTHROPIC_MODEL: "switchrouter/auto",
     ANTHROPIC_SMALL_FAST_MODEL: "switchrouter/fast",
+    // Trigger Claude Code auto-compaction earlier (~65%) so long agent threads
+    // stay comfortably inside fast/cached coding-model context windows.
+    CLAUDE_AUTOCOMPACT_PCT_OVERRIDE:
+      strOrNull(existingEnv.CLAUDE_AUTOCOMPACT_PCT_OVERRIDE) ?? "65",
   };
 
   fs.writeFileSync(targetPath, `${JSON.stringify(root, null, 2)}\n`, "utf8");
@@ -116,6 +123,7 @@ export function restoreClaudeCode(entry: ManagedHarnessEntry): {
     "ANTHROPIC_AUTH_TOKEN",
     "ANTHROPIC_MODEL",
     "ANTHROPIC_SMALL_FAST_MODEL",
+    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE",
   ] as const;
 
   for (const key of keys) {
