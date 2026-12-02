@@ -8,7 +8,7 @@ import { runAgentProcess } from "./commands/run";
 import { runStatusCommand } from "./commands/status";
 import { ansi } from "./format";
 
-export const CLI_VERSION = "0.1.5";
+export const CLI_VERSION = "0.1.6";
 
 export interface ParsedArgv {
   command: string;

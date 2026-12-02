@@ -1,6 +1,6 @@
 {
   "name": "switchrouter",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Official SwitchRouter CLI — Connect Claude Code, OpenCode, Codex CLI, and developer projects to SwitchRouter in one command.",
   "keywords": [
     "switchrouter",
