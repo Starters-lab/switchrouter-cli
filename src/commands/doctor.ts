@@ -2,6 +2,7 @@ import * as fs from "node:fs";
 import { fetchConnectMe, pingFastTier } from "../api";
 import { maskApiKey, resolveCliContext } from "../config";
 import { ansi, formatMinorCurrency } from "../format";
+import { getAntigravitySettingsPath } from "../harnesses/antigravity";
 import { getClaudeSettingsPath } from "../harnesses/claude";
 import { getCodexConfigPath } from "../harnesses/codex";
 import { getOpenCodeConfigPath } from "../harnesses/opencode";
@@ -97,11 +98,15 @@ export async function runDoctorCommand(
     homeDir: options.homeDir,
     projectDir: options.projectDir,
   });
+  const agyPath = getAntigravitySettingsPath({
+    homeDir: options.homeDir,
+  });
 
   const configuredHarnesses: string[] = [];
   if (fs.existsSync(openCodePath)) configuredHarnesses.push("OpenCode");
   if (fs.existsSync(claudePath)) configuredHarnesses.push("Claude Code");
   if (fs.existsSync(codexPath)) configuredHarnesses.push("Codex CLI");
+  if (fs.existsSync(agyPath)) configuredHarnesses.push("Antigravity CLI (agy)");
 
   log(
     `  ${ansi.green("✓")} ${ansi.bold("Harnesses:")}   ${configuredHarnesses.length > 0 ? configuredHarnesses.join(", ") : "None detected yet (run `sr connect`)"}`,

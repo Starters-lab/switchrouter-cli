@@ -17,7 +17,7 @@ export interface HarnessInstallOptions {
 }
 
 export interface HarnessInstallResult {
-  harness: "opencode" | "claude" | "codex" | "shell";
+  harness: "opencode" | "claude" | "codex" | "antigravity" | "shell";
   label: string;
   targetPath: string;
   backupPath: string | null;

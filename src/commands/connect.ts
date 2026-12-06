@@ -43,6 +43,7 @@ const HARNESS_DISPLAY_NAMES: Record<HarnessName, string> = {
   claude: "Claude Code",
   codex: "Codex CLI",
   opencode: "OpenCode",
+  antigravity: "Antigravity CLI (agy)",
   shell: "Shell Env (~/.zshrc)",
 };
 
@@ -541,7 +542,7 @@ export async function runConnectCommand(
 
   log("");
   log(
-    `${ansi.lime("Ready!")} Launch ${ansi.cyan("claude")}, ${ansi.cyan("codex")}, or ${ansi.cyan("opencode")} — or check balance with ${ansi.cyan("sr status")}.`,
+    `${ansi.lime("Ready!")} Launch ${ansi.cyan("claude")}, ${ansi.cyan("codex")}, ${ansi.cyan("opencode")}, or ${ansi.cyan("agy")} — or check balance with ${ansi.cyan("sr status")}.`,
   );
   log(
     `${ansi.dim("Tip:")} ${ansi.dim("Need to return to your previous provider configuration? Run")} ${ansi.cyan("npx switchrouter disconnect")} ${ansi.dim("(or")} ${ansi.cyan("sr reset")}${ansi.dim(") anytime.")}`,

@@ -23,6 +23,10 @@ import {
 } from "../config";
 import { formatMinorCurrency, renderAsciiGauge } from "../format";
 import { configureClaudeCode } from "../harnesses/claude";
+import {
+  configureAntigravityCli,
+  restoreAntigravityCli,
+} from "../harnesses/antigravity";
 import { configureCodexCli } from "../harnesses/codex";
 import { configureOpenCode } from "../harnesses/opencode";
 import { configureShellProfile } from "../harnesses/shell";
@@ -714,5 +718,51 @@ describe("SwitchRouter CLI (packages/cli)", () => {
       fs.existsSync(path.join(freshProject, ".codex", "config.toml")),
     ).toBe(false);
     expect(fs.existsSync(path.join(freshProject, ".env.local"))).toBe(false);
+  });
+
+  it("configures and cleanly restores Antigravity CLI (agy) settings", () => {
+    const tempHome = fs.mkdtempSync(path.join(os.tmpdir(), "sr-agy-"));
+    const agyDir = path.join(tempHome, ".gemini", "antigravity-cli");
+    fs.mkdirSync(agyDir, { recursive: true });
+    const settingsPath = path.join(agyDir, "settings.json");
+    fs.writeFileSync(
+      settingsPath,
+      JSON.stringify({ colorScheme: "tokyo night", model: "Gemini 4 Neon" }, null, 2),
+      "utf8",
+    );
+
+    const installed = configureAntigravityCli({
+      apiKey: "sk_sr_agy_test",
+      baseUrl: "https://api.switchrouter.dev/v1",
+      homeDir: tempHome,
+    });
+
+    const configured = JSON.parse(fs.readFileSync(settingsPath, "utf8"));
+    expect(configured.colorScheme).toBe("tokyo night");
+    expect(configured.modelProvider).toBe("gemini");
+    expect(configured.model).toBe("SwitchRouter Auto");
+    expect(configured.customModelsConfig.customModels[0]).toEqual({
+      modelName: "gemini-api://api.switchrouter.dev/models/switchrouter-auto",
+      label: "SwitchRouter Auto",
+    });
+
+    const restored = restoreAntigravityCli({
+      id: "global:global:antigravity",
+      scope: "global",
+      harness: "antigravity",
+      label: installed.label,
+      targetPath: installed.targetPath,
+      existedBefore: installed.existedBefore ?? false,
+      configuredAt: new Date().toISOString(),
+      snapshot: installed.snapshot ?? {},
+    });
+    expect(restored.restored).toBe(true);
+    expect(restored.removedFile).toBe(false);
+
+    const after = JSON.parse(fs.readFileSync(settingsPath, "utf8"));
+    expect(after.colorScheme).toBe("tokyo night");
+    expect(after.model).toBe("Gemini 4 Neon");
+    expect(after.modelProvider).toBeUndefined();
+    expect(after.customModelsConfig).toBeUndefined();
   });
 });

@@ -41,6 +41,8 @@ export function buildRunnerEnv(
     ANTHROPIC_AUTH_TOKEN: ctx.apiKey,
     ANTHROPIC_MODEL: model,
     ANTHROPIC_SMALL_FAST_MODEL: fastModel,
+    GEMINI_API_KEY: ctx.apiKey,
+    GOOGLE_GEMINI_BASE_URL: ctx.anthropicBaseUrl,
   };
 }
 

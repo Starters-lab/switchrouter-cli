@@ -26,7 +26,10 @@ export function getShellProfilePath(options: {
 }
 
 export function configureShellProfile(
-  options: HarnessInstallOptions & { shellEnv?: string },
+  options: HarnessInstallOptions & {
+    shellEnv?: string;
+    includeGeminiEnv?: boolean;
+  },
 ): HarnessInstallResult {
   const targetPath = getShellProfilePath(options);
   const existedBefore = fs.existsSync(targetPath);
@@ -42,17 +45,23 @@ export function configureShellProfile(
   );
   const cleaned = existing.replace(blockRegex, "").trimEnd();
 
+  const geminiEnvLines = options.includeGeminiEnv
+    ? isEnvFile
+      ? `\nGEMINI_API_KEY="${options.apiKey}"\nGOOGLE_GEMINI_BASE_URL="${anthropicBaseUrl}"`
+      : `\nexport GEMINI_API_KEY="${options.apiKey}"\nexport GOOGLE_GEMINI_BASE_URL="${anthropicBaseUrl}"`
+    : "";
+
   const block = isEnvFile
     ? `${SHELL_MARKER_START}
 SWITCHROUTER_API_KEY="${options.apiKey}"
 SWITCHROUTER_BASE_URL="${options.baseUrl}"
 OPENAI_BASE_URL="${options.baseUrl}"
-ANTHROPIC_BASE_URL="${anthropicBaseUrl}"
+ANTHROPIC_BASE_URL="${anthropicBaseUrl}"${geminiEnvLines}
 ${SHELL_MARKER_END}
 `
     : `${SHELL_MARKER_START}
 export SWITCHROUTER_API_KEY="${options.apiKey}"
-export SWITCHROUTER_BASE_URL="${options.baseUrl}"
+export SWITCHROUTER_BASE_URL="${options.baseUrl}"${geminiEnvLines}
 ${SHELL_MARKER_END}
 `;
 

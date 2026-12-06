@@ -2,7 +2,12 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { getConfigDir } from "./config";
 
-export type ManagedHarnessName = "opencode" | "claude" | "codex" | "shell";
+export type ManagedHarnessName =
+  | "opencode"
+  | "claude"
+  | "codex"
+  | "antigravity"
+  | "shell";
 
 export interface HarnessOriginalSnapshot {
   claudeEnv?: {
@@ -20,6 +25,11 @@ export interface HarnessOriginalSnapshot {
     model: string | null;
     smallModel: string | null;
     hadSchema: boolean;
+  };
+  antigravityTopLevel?: {
+    modelProvider: string | null;
+    model: string | null;
+    hadCustomModelsConfig: boolean;
   };
 }
 

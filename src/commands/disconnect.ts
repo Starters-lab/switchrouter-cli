@@ -6,6 +6,7 @@ import { getConfigPath } from "../config";
 import { ansi } from "../format";
 import {
   detectConfiguredHarnesses,
+  getAntigravitySettingsPath,
   getClaudeSettingsPath,
   getCodexConfigPath,
   getOpenCodeConfigPath,
@@ -41,6 +42,7 @@ const HARNESS_LABELS: Record<HarnessName, string> = {
   claude: "Claude Code",
   codex: "Codex CLI",
   opencode: "OpenCode",
+  antigravity: "Antigravity CLI (agy)",
   shell: "Shell Env",
 };
 
@@ -62,6 +64,7 @@ function resolveTargetPathForHarness(
   if (harness === "claude") return getClaudeSettingsPath({ homeDir, projectDir });
   if (harness === "codex") return getCodexConfigPath({ homeDir, projectDir });
   if (harness === "opencode") return getOpenCodeConfigPath({ homeDir, projectDir });
+  if (harness === "antigravity") return getAntigravitySettingsPath({ homeDir });
   return getShellProfilePath({ homeDir, projectDir });
 }
 

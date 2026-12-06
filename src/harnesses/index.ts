@@ -4,6 +4,11 @@ import * as os from "node:os";
 import * as path from "node:path";
 import type { ManagedHarnessEntry } from "../state";
 import {
+  configureAntigravityCli,
+  getAntigravitySettingsPath,
+  restoreAntigravityCli,
+} from "./antigravity";
+import {
   configureClaudeCode,
   getClaudeSettingsPath,
   restoreClaudeCode,
@@ -26,12 +31,18 @@ import {
   restoreShellProfile,
 } from "./shell";
 
-export type HarnessName = "opencode" | "claude" | "codex" | "shell";
+export type HarnessName =
+  | "opencode"
+  | "claude"
+  | "codex"
+  | "antigravity"
+  | "shell";
 
 export const ALL_HARNESSES: HarnessName[] = [
   "opencode",
   "claude",
   "codex",
+  "antigravity",
   "shell",
 ];
 
@@ -69,6 +80,11 @@ export function detectInstalledHarnesses(
     (projectDir && fs.existsSync(path.join(projectDir, ".codex"))) ||
     commandExists("codex");
   if (hasCodex) detected.push("codex");
+
+  const hasAntigravity =
+    fs.existsSync(path.join(homeDir, ".gemini", "antigravity-cli")) ||
+    commandExists("agy");
+  if (hasAntigravity) detected.push("antigravity");
 
   // Always include shell / .env.local so env vars are available
   detected.push("shell");
@@ -116,6 +132,11 @@ export function detectConfiguredHarnesses(
     configured.add("codex");
   }
 
+  const agyPath = path.join(homeDir, ".gemini", "antigravity-cli", "settings.json");
+  if (fileContains(agyPath, "switchrouter")) {
+    configured.add("antigravity");
+  }
+
   const shellPaths = projectDir
     ? [path.join(projectDir, ".env.local")]
     : [path.join(homeDir, ".zshrc"), path.join(homeDir, ".bashrc")];
@@ -131,6 +152,7 @@ export function installHarnesses(
   options: HarnessInstallOptions,
 ): HarnessInstallResult[] {
   const results: HarnessInstallResult[] = [];
+  const includeGeminiEnv = harnesses.includes("antigravity");
   for (const harness of harnesses) {
     if (harness === "opencode") {
       results.push(configureOpenCode(options));
@@ -138,8 +160,10 @@ export function installHarnesses(
       results.push(configureClaudeCode(options));
     } else if (harness === "codex") {
       results.push(configureCodexCli(options));
+    } else if (harness === "antigravity") {
+      results.push(configureAntigravityCli(options));
     } else if (harness === "shell") {
-      results.push(configureShellProfile(options));
+      results.push(configureShellProfile({ ...options, includeGeminiEnv }));
     }
   }
   return results;
@@ -152,19 +176,23 @@ export function restoreHarnessEntry(entry: ManagedHarnessEntry): {
   if (entry.harness === "claude") return restoreClaudeCode(entry);
   if (entry.harness === "codex") return restoreCodexCli(entry);
   if (entry.harness === "opencode") return restoreOpenCode(entry);
+  if (entry.harness === "antigravity") return restoreAntigravityCli(entry);
   if (entry.harness === "shell") return restoreShellProfile(entry);
   return { restored: false, removedFile: false };
 }
 
 export {
+  configureAntigravityCli,
   configureOpenCode,
   configureClaudeCode,
   configureCodexCli,
   configureShellProfile,
+  restoreAntigravityCli,
   restoreOpenCode,
   restoreClaudeCode,
   restoreCodexCli,
   restoreShellProfile,
+  getAntigravitySettingsPath,
   getOpenCodeConfigPath,
   getClaudeSettingsPath,
   getCodexConfigPath,

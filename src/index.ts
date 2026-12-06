@@ -131,7 +131,7 @@ ${ansi.bold("COMMANDS")}
   ${ansi.cyan("connect")}              Authenticate & configure OpenCode, Claude Code, Codex CLI, and Shell
   ${ansi.cyan("disconnect")}           Restore selected coding tools & environments to your previous setup (alias: ${ansi.cyan("reset")})
   ${ansi.cyan("init")}                 Initialize a Node/TS/Next.js or Python project with .env.local & starter client
-  ${ansi.cyan("run <agent> [args]")}   Launch claude, opencode, codex, or aider with SwitchRouter env injected
+  ${ansi.cyan("run <agent> [args]")}   Launch claude, opencode, codex, agy, or aider with SwitchRouter env injected
   ${ansi.cyan("status")}               Show available Naira credits and 5h / 7d / monthly fair-use gauges
   ${ansi.cyan("doctor")}               Verify credentials, harness configs, and ping switchrouter/fast latency
   ${ansi.cyan("dashboard")}            Open your Connect Workspace Overview in the browser
@@ -143,7 +143,7 @@ ${ansi.bold("OPTIONS")}
   --console-url <url>       Custom Console URL (or export SWITCHROUTER_CONSOLE_URL)
   --project, -p [path]      Scope configuration or reset to a specific project directory
   --global, -g              Scope configuration or reset to global $HOME files
-  --harness <list>          Comma-separated harnesses: opencode,claude,codex,shell
+  --harness <list>          Comma-separated harnesses: opencode,claude,codex,antigravity,shell
   --purge                   With disconnect/reset: also delete cached ~/.config/switchrouter/config.json
   --template <name>         For init: openai-ts | vercel-ai | python | env-only
   --yes, -y                 Non-interactive mode for autonomous AI agents & CI
@@ -240,7 +240,7 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
       const targetCmd = parsed.positionals[0];
       if (!targetCmd) {
         throw new Error(
-          "Usage: sr run <claude|opencode|codex|aider> [args...]",
+          "Usage: sr run <claude|opencode|codex|agy|aider> [args...]",
         );
       }
       const exitCode = await runAgentProcess(
