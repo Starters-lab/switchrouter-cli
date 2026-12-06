@@ -1,13 +1,15 @@
 {
   "name": "switchrouter",
-  "version": "0.1.6",
-  "description": "Official SwitchRouter CLI — Connect Claude Code, OpenCode, Codex CLI, and developer projects to SwitchRouter in one command.",
+  "version": "0.1.7",
+  "description": "Official SwitchRouter CLI — Connect Claude Code, OpenCode, Codex CLI, Antigravity CLI (agy), and developer projects to SwitchRouter in one command.",
   "keywords": [
     "switchrouter",
     "ai-router",
     "claude-code",
     "opencode",
     "codex",
+    "antigravity",
+    "gemini-cli",
     "llm",
     "nigeria",
     "naira"
