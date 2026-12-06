@@ -740,13 +740,8 @@ describe("SwitchRouter CLI (packages/cli)", () => {
     const configured = JSON.parse(fs.readFileSync(settingsPath, "utf8"));
     expect(configured.colorScheme).toBe("tokyo night");
     expect(configured.modelProvider).toBe("gemini");
-    expect(configured.model).toBe("SwitchRouter Auto");
-    expect(configured.customModelsConfig.customModels["switchrouter-auto"]).toEqual({
-      modelName: "gemini-api://api.switchrouter.dev/models/switchrouter-auto",
-      label: "SwitchRouter Auto",
-      maxTokens: 200000,
-      toolFormatterType: "TOOL_FORMATTER_TYPE_NONE",
-    });
+    expect(configured.model).toBe("Gemini 4 Neon");
+    expect(configured.customModelsConfig).toBeUndefined();
 
     const restored = restoreAntigravityCli({
       id: "global:global:antigravity",
