@@ -27,6 +27,7 @@ export interface ConnectCommandOptions {
   projectDir?: string;
   homeDir?: string;
   harness?: string;
+  free?: boolean;
   yes?: boolean;
   env?: NodeJS.ProcessEnv;
   fetchImpl?: typeof fetch;
@@ -498,11 +499,16 @@ export async function runConnectCommand(
     };
   }
 
+  const activeModel = options.free ? "switchrouter/free" : "switchrouter/auto";
+  const activeFastModel = options.free ? "switchrouter/free" : "switchrouter/fast";
+
   const installResults = installHarnesses(harnesses, {
     apiKey,
     baseUrl: ctx.baseUrl,
     projectDir,
     homeDir,
+    defaultModel: activeModel,
+    fastModel: activeFastModel,
   });
 
   for (const res of installResults) {
@@ -524,8 +530,8 @@ export async function runConnectCommand(
   log(
     ansi.bold(
       projectDir
-        ? `Configured project (${formatShortPath(projectDir, homeDir)}) with switchrouter/auto:`
-        : "Configured global coding tools with switchrouter/auto:",
+        ? `Configured project (${formatShortPath(projectDir, homeDir)}) with ${activeModel}:`
+        : `Configured global coding tools with ${activeModel}:`,
     ),
   );
   for (const res of installResults) {

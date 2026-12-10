@@ -14,6 +14,8 @@ export interface HarnessInstallOptions {
   baseUrl: string;
   projectDir?: string;
   homeDir?: string;
+  defaultModel?: string;
+  fastModel?: string;
 }
 
 export interface HarnessInstallResult {
@@ -86,6 +88,14 @@ export function buildOpenCodeProviderBlock(
           output: 64000,
         },
       },
+      "switchrouter/free": {
+        name: "SwitchRouter Free (Zero-Cost Multi-Provider Pool)",
+        tool_call: true,
+        limit: {
+          context: 128000,
+          output: 8192,
+        },
+      },
     },
   };
 }
@@ -139,8 +149,10 @@ export function configureOpenCode(
     ),
   };
 
-  root.model = "switchrouter-connect/switchrouter/auto";
-  root.small_model = "switchrouter-connect/switchrouter/fast";
+  const defaultModel = options.defaultModel || "switchrouter/auto";
+  const fastModel = options.fastModel || "switchrouter/fast";
+  root.model = `switchrouter-connect/${defaultModel}`;
+  root.small_model = `switchrouter-connect/${fastModel}`;
 
   const serialized = `${leadingHeader}${JSON.stringify(root, null, 2)}\n`;
   fs.writeFileSync(targetPath, serialized, "utf8");

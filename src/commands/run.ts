@@ -6,6 +6,7 @@ export interface RunCommandOptions {
   baseUrl?: string;
   model?: string;
   fastModel?: string;
+  free?: boolean;
   env?: NodeJS.ProcessEnv;
 }
 
@@ -27,8 +28,12 @@ export function buildRunnerEnv(
     );
   }
 
-  const model = options.model?.trim() || "switchrouter/auto";
-  const fastModel = options.fastModel?.trim() || "switchrouter/fast";
+  const model =
+    options.model?.trim() ||
+    (options.free ? "switchrouter/free" : "switchrouter/auto");
+  const fastModel =
+    options.fastModel?.trim() ||
+    (options.free ? "switchrouter/free" : "switchrouter/fast");
 
   return {
     ...baseEnv,

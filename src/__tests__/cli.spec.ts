@@ -762,4 +762,53 @@ describe("SwitchRouter CLI (packages/cli)", () => {
     expect(after.modelProvider).toBeUndefined();
     expect(after.customModelsConfig).toBeUndefined();
   });
+
+  it("supports --free mode for connect and sr run (switchrouter/free)", async () => {
+    const tempHome = createTempDir();
+    const tempConfig = createTempDir();
+    const projectDir = createTempDir();
+    const env = { SWITCHROUTER_CONFIG_DIR: tempConfig };
+
+    const parsed = parseCliArgs(["connect", "--free", "--project", "--yes"]);
+    expect(parsed.flags.free).toBe(true);
+
+    await runConnectCommand({
+      key: "sk_sr_free_mode_test",
+      baseUrl: "https://api.switchrouter.dev/v1",
+      homeDir: tempHome,
+      project: projectDir,
+      harness: "claude,codex,opencode",
+      free: true,
+      yes: true,
+      env,
+      fetchImpl: createMockFetch(),
+      log: () => {},
+    });
+
+    const claudeCfg = JSON.parse(
+      fs.readFileSync(path.join(projectDir, ".claude", "settings.local.json"), "utf8"),
+    );
+    expect(claudeCfg.env.ANTHROPIC_MODEL).toBe("switchrouter/free");
+    expect(claudeCfg.env.ANTHROPIC_SMALL_FAST_MODEL).toBe("switchrouter/free");
+
+    const codexCfg = fs.readFileSync(
+      path.join(projectDir, ".codex", "config.toml"),
+      "utf8",
+    );
+    expect(codexCfg).toContain('model = "switchrouter/free"');
+
+    const openCodeCfg = parseJsoncObject(
+      fs.readFileSync(path.join(projectDir, "opencode.jsonc"), "utf8"),
+    );
+    expect(openCodeCfg.model).toBe("switchrouter-connect/switchrouter/free");
+    expect(openCodeCfg.small_model).toBe("switchrouter-connect/switchrouter/free");
+
+    const runnerEnv = buildRunnerEnv({
+      key: "sk_sr_free_mode_test",
+      baseUrl: "https://api.switchrouter.dev/v1",
+      free: true,
+    });
+    expect(runnerEnv.ANTHROPIC_MODEL).toBe("switchrouter/free");
+    expect(runnerEnv.ANTHROPIC_SMALL_FAST_MODEL).toBe("switchrouter/free");
+  });
 });

@@ -59,6 +59,7 @@ export function parseCliArgs(argv: string[]): ParsedArgv {
         "v",
         "no-open",
         "skip-ping",
+        "free",
       ]);
 
       // `--project` / `-p` can be passed bare (`--project`) or with an explicit path (`--project ~/my-app`)
@@ -144,6 +145,7 @@ ${ansi.bold("OPTIONS")}
   --project, -p [path]      Scope configuration or reset to a specific project directory
   --global, -g              Scope configuration or reset to global $HOME files
   --harness <list>          Comma-separated harnesses: opencode,claude,codex,antigravity,shell
+  --free                    Configure tools or run agents with switchrouter/free (zero-cost pool)
   --purge                   With disconnect/reset: also delete cached ~/.config/switchrouter/config.json
   --template <name>         For init: openai-ts | vercel-ai | python | env-only
   --yes, -y                 Non-interactive mode for autonomous AI agents & CI
@@ -201,6 +203,7 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
           typeof parsed.flags.harness === "string"
             ? parsed.flags.harness
             : undefined,
+        free: Boolean(parsed.flags.free),
         yes: Boolean(parsed.flags.yes),
       });
       return;
@@ -249,6 +252,7 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
         {
           key,
           baseUrl,
+          free: Boolean(parsed.flags.free),
           model:
             typeof parsed.flags.model === "string"
               ? parsed.flags.model

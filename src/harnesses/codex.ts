@@ -53,13 +53,14 @@ export function configureCodexCli(
     },
   };
 
+  const codexModel = options.defaultModel || "switchrouter/auto";
   if (/^\s*model\s*=/m.test(cleaned)) {
     cleaned = cleaned.replace(
       /^\s*model\s*=\s*"[^"]*"/m,
-      'model = "switchrouter/auto"',
+      `model = "${codexModel}"`,
     );
   } else {
-    cleaned = `model = "switchrouter/auto"\n${cleaned}`.trim();
+    cleaned = `model = "${codexModel}"\n${cleaned}`.trim();
   }
 
   if (/^\s*model_provider\s*=/m.test(cleaned)) {

@@ -68,8 +68,8 @@ export function configureClaudeCode(
     ...existingEnv,
     ANTHROPIC_BASE_URL: anthropicBaseUrl,
     ANTHROPIC_AUTH_TOKEN: options.apiKey,
-    ANTHROPIC_MODEL: "switchrouter/auto",
-    ANTHROPIC_SMALL_FAST_MODEL: "switchrouter/fast",
+    ANTHROPIC_MODEL: options.defaultModel || "switchrouter/auto",
+    ANTHROPIC_SMALL_FAST_MODEL: options.fastModel || "switchrouter/fast",
     // Trigger Claude Code auto-compaction earlier (~65%) so long agent threads
     // stay comfortably inside fast/cached coding-model context windows.
     CLAUDE_AUTOCOMPACT_PCT_OVERRIDE:
