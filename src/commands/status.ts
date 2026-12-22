@@ -55,7 +55,20 @@ export async function runStatusCommand(
   const currency = me.workspace.currency || "NGN";
   const sub = me.subscription;
   const planName = sub?.plan?.name || "None";
-  const statusLabel = sub?.status || "inactive";
+  const periodEndMs = sub?.current_period_end
+    ? new Date(sub.current_period_end).getTime()
+    : NaN;
+  const isExpired = Boolean(
+    sub &&
+      (sub.is_expired ??
+        (Number.isFinite(periodEndMs) && periodEndMs <= Date.now())),
+  );
+  const daysLeft =
+    sub && Number.isFinite(periodEndMs)
+      ? (sub.days_remaining ??
+          Math.ceil((periodEndMs - Date.now()) / (24 * 60 * 60 * 1000)))
+      : null;
+  const statusLabel = isExpired ? "expired" : sub?.status || "inactive";
   const credits = sub?.credits;
   const totalAvailable = formatMinorCurrency(
     credits?.total_available_minor ?? sub?.total_available_minor ?? 0,
@@ -81,6 +94,32 @@ export async function runStatusCommand(
   log(
     `  ${ansi.bold("Available Credits:")} ${ansi.bold(ansi.lime(totalAvailable))} ${ansi.dim(`(Included: ${includedRem} · Rollover: ${rolloverRem} · Top-up: ${topupRem})`)}`,
   );
+
+  if (sub && isExpired) {
+    const endLabel = Number.isFinite(periodEndMs)
+      ? new Date(periodEndMs).toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        })
+      : "recently";
+    log("");
+    log(
+      `  ${ansi.red("⚠")} ${ansi.bold(`Your ${planName} cycle ended on ${endLabel}.`)} Run ${ansi.bold("sr renew")} to restore access and carry over any unused credits.`,
+    );
+  } else if (sub && daysLeft !== null && daysLeft <= 5) {
+    const endLabel = Number.isFinite(periodEndMs)
+      ? new Date(periodEndMs).toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        })
+      : "";
+    log("");
+    log(
+      `  ${ansi.yellow("⚠")} ${ansi.bold(`Your ${planName} cycle ends ${daysLeft <= 1 ? "tomorrow" : `in ${daysLeft} days`}${endLabel ? ` (${endLabel})` : ""}.`)} Run ${ansi.bold("sr renew")} to keep unused credits rolling over.`,
+    );
+  }
 
   if (me.limits) {
     const fiveHour = me.limits.five_hour;

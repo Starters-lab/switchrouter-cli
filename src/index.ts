@@ -299,6 +299,7 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
       return;
     }
 
+    case "renew":
     case "topup":
     case "billing": {
       await runDashboardCommand({

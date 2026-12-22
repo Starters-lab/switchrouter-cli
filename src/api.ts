@@ -38,6 +38,8 @@ export interface ConnectMeResponse {
     total_available_minor?: number | string;
     current_period_start?: string | null;
     current_period_end?: string | null;
+    is_expired?: boolean;
+    days_remaining?: number;
     auto_renew?: boolean;
   } | null;
   limits: {
